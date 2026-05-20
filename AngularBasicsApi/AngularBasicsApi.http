@@ -1,0 +1,6 @@
+@AngularBasicsApi_HostAddress = http://localhost:5232
+
+GET {{AngularBasicsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
