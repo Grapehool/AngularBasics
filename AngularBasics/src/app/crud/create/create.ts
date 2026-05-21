@@ -17,7 +17,7 @@ export class Create {
 
   title = '';
 
-  createTodo() {
+  create() {
 
     const todo = {
       id: 0,
@@ -25,7 +25,7 @@ export class Create {
     };
 
     this.todoService.addTodo(todo).subscribe(() => {
-      this.router.navigateByUrl('/', { replaceUrl: true });
+      this.router.navigateByUrl('/read', { replaceUrl: true });
     });
   }
 }

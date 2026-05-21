@@ -1,0 +1,29 @@
+table {
+    margin-top: 1rem;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+button,
+.btn {
+    background-color: #053050;
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tableData {
+    min-width: 200px;
+}

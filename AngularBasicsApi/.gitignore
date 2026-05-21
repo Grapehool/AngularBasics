@@ -1,0 +1,82 @@
+﻿# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# ASP.NET Core
+appsettings.Development.json
+secrets.json
+
+# Logs
+*.log
+logs/
+
+# IIS / Express
+iisexpress/
+*.vspscc
+*.vssscc
+
+# NuGet
+*.nupkg
+packages/
+!packages/build/
+.nuget/packages/
+
+# Node modules (if using frontend tooling)
+node_modules/
+
+# Publish output
+publish/
+wwwroot/dist/
+wwwroot/lib/
+
+# Entity Framework
+*.mdf
+*.ldf
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# DotCover
+*.dotCover
+
+# Azure
+.publishsettings
+
+# Docker
+docker-compose.override.yml
+
+# Environment files
+.env
+.env.*
+
+# Generated files
+Generated/

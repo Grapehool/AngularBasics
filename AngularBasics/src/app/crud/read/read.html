@@ -1,21 +1,27 @@
-<h1>Todos</h1>
+<h1>Read</h1>
 
-<a routerLink="/create">Create New</a>
+<a routerLink="/create" class="btn">
+  Create New
+</a>
 
-<ul>
+<table>
   @for (todo of todos(); track todo.id) {
-    <li>
+    <tr>
+      <td class="tableData">
+        {{ todo.title }}
+      </td>
 
-      {{ todo.title }}
+      <td class="actions">
+        <a
+          class="btn"
+          [routerLink]="['/update', todo.id]">
+          Edit
+        </a>
 
-      <a [routerLink]="['/update', todo.id]">
-        Edit
-      </a>
-
-      <button (click)="deleteTodo(todo.id)">
-        Delete
-      </button>
-
-    </li>
+        <button (click)="deleteTodo(todo.id)">
+          Delete
+        </button>
+      </td>
+    </tr>
   }
-</ul>
+</table>

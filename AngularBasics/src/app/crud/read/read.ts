@@ -6,7 +6,8 @@ import { Todo, TodoItem } from '../../services/todo';
   selector: 'app-read',
   standalone: true,
   imports: [RouterLink],
-  templateUrl: './read.html'
+  templateUrl: './read.html',
+  styleUrl: './read.css'
 })
 export class Read {
 
