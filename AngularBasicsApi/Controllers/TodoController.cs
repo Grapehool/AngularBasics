@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using AngularBasicsApi.Models;
+using AngularBasicsApi.Data;
 
 namespace AngularBasicsApi.Controllers
 {
@@ -7,62 +9,68 @@ namespace AngularBasicsApi.Controllers
     [Route("api/[controller]")]
     public class TodoController : ControllerBase
     {
-        private static List<TodoItem> items = new()
+        private readonly AppDbContext _context;
+
+        public TodoController(AppDbContext context)
         {
-            new TodoItem { Id = 1, Title = "Learn Angular" },
-            new TodoItem { Id = 2, Title = "Build CRUD App" }
-        };
+            _context = context;
+        }
 
         [HttpGet]
-        public ActionResult<IEnumerable<TodoItem>> Get()
+        public async Task<ActionResult<IEnumerable<TodoItem>>> Get()
         {
-            return Ok(items);
+            return Ok(await _context.TodoItems.ToListAsync());
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<TodoItem>> GetById(int id)
+        {
+            var item = await _context.TodoItems.FindAsync(id);
+
+            if (item == null)
+                return NotFound();
+
+            return Ok(item);
         }
 
         [HttpPost]
-        public ActionResult Post(TodoItem item)
+        public async Task<ActionResult> Post(TodoItem item)
         {
-            item.Id = items.Count + 1;
-            items.Add(item);
+            _context.TodoItems.Add(item);
+
+            await _context.SaveChangesAsync();
 
             return Ok(item);
         }
 
         [HttpPut("{id}")]
-        public ActionResult Put(int id, TodoItem updatedItem)
+        public async Task<ActionResult> Put(int id, TodoItem updatedItem)
         {
-            var item = items.FirstOrDefault(x => x.Id == id);
+            var item = await _context.TodoItems.FindAsync(id);
 
             if (item == null)
                 return NotFound();
 
             item.Title = updatedItem.Title;
 
+            await _context.SaveChangesAsync();
+
             return Ok(item);
         }
 
         [HttpDelete("{id}")]
-        public ActionResult Delete(int id)
+        public async Task<ActionResult> Delete(int id)
         {
-            var item = items.FirstOrDefault(x => x.Id == id);
+            var item = await _context.TodoItems.FindAsync(id);
 
             if (item == null)
                 return NotFound();
 
-            items.Remove(item);
+            _context.TodoItems.Remove(item);
+
+            await _context.SaveChangesAsync();
 
             return Ok();
-        }
-
-        [HttpGet("{id}")]
-        public ActionResult<TodoItem> GetById(int id)
-        {
-            var item = items.FirstOrDefault(x => x.Id == id);
-
-            if (item == null)
-                return NotFound();
-
-            return Ok(item);
         }
     }
 }
