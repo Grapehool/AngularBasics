@@ -1,0 +1,36 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(4, 0, 16);
+    outline: 2px solid white;
+}
+
+.logo {
+    padding: 1rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 1rem;
+}
+
+nav ul li a:hover {
+    background-color: rgb(20, 0, 80);
+}
+
+main {
+    padding-left: 2rem;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}

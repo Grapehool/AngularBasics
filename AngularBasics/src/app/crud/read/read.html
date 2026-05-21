@@ -1,0 +1,21 @@
+<h1>Todos</h1>
+
+<a routerLink="/create">Create New</a>
+
+<ul>
+  @for (todo of todos(); track todo.id) {
+    <li>
+
+      {{ todo.title }}
+
+      <a [routerLink]="['/update', todo.id]">
+        Edit
+      </a>
+
+      <button (click)="deleteTodo(todo.id)">
+        Delete
+      </button>
+
+    </li>
+  }
+</ul>
